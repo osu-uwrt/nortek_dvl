@@ -78,7 +78,7 @@ bool DvlInterface::validateChecksum(std::string &message) {
  * @param message The payload from the TCP socket
  */
 int DvlInterface::process(std::string message) {
-    RCLCPP_DEBUG(this->get_logger(), message.c_str());
+    RCLCPP_DEBUG(this->get_logger(), "%s", message.c_str());
     if (message.compare(0, 8, "\r\nNortek") == 0) {
         RCLCPP_INFO(this->get_logger(), "Connected to DVL");
         return 0;
